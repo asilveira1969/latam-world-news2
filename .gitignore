@@ -19,3 +19,4 @@ tmp_logs/
 .codex-dev*.log
 cloudflare/worker/.wrangler/
 cloudflare/worker/.dev.vars
+.wrangler/
