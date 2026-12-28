@@ -43,6 +43,11 @@ for (const [name, route, generator, mutation] of [
   ["editorial", editorialCron, "generateEditorialWithAgent", ".update("],
   ["impacto", impactoCron, "generateImpactoEditorialDraft", "insertImpactoEditorialDraft"]
 ] as const) {
+  if (route.includes("status: 410")) {
+    assert.ok(!route.includes(generator) && !route.includes(mutation), name + " must stay inactive");
+    assert.doesNotMatch(route, /status: 200|fetch\(/);
+    continue;
+  }
   const guard = route.indexOf("if (!isEditorialAutomationEnabled())");
   assert.ok(guard >= 0, `${name} cron must have an automation guard`);
   assert.ok(route.indexOf(generator, guard) > guard, `${name} cron guard must run before OpenAI generation`);
